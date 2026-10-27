@@ -25,6 +25,27 @@ Per-platform builds run concurrently through `errgroup`. With `PUSH_IMAGE` enabl
 each platform image is pushed first. A multi-arch OCI index is then written
 from the pushed manifests.
 
+## Registry cache tags
+
+Every built platform image is content-addressed by its nix store path:
+`formatCacheTag` in `cmd/wharf/utils.go` derives a cache tag of the form
+`{repo}/cache/{image-name}:{nix-store-hash}` from the 32-character base-32
+store hash. Before uploading, the builder probes the cache tag with a registry
+`HEAD` (`CheckHead` in `cmd/wharf/container.go`):
+
+- **Cache hit** — the store hash fully determines the tarball bytes, so the
+  cached image is byte-identical to a fresh build. `RetagImage` /
+  `RetagPlatformImage` re-point the manifest onto the target tag with no layer
+  upload.
+- **Cache miss** — the image is pushed normally, and the same manifest is
+  seeded onto the cache tag in the same pass (`PushPlatformImage` writes it as
+  one extra PUT, no re-fetch).
+
+A failed `HEAD` probe is never fatal: it falls through to a normal push.
+Pushing itself reads the nix-built tarball directly (`tarball.Image` +
+`remote.Write`) and never touches a docker daemon; executable
+`streamLayeredImage` outputs are run and their stdout streamed.
+
 ## Tracing
 
 `cmd/wharf/tracing.go` sets up OpenTelemetry. Both command variants wrap their
