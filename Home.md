@@ -15,3 +15,9 @@ usable directly.
 
 - [CLI](CLI.md) — commands, flags, environment variables, and the Skaffold wiring.
 - [Build Pipeline](Build-pipeline.md) — how a flake becomes an image: nix streaming, multi-platform fan-out, registry push.
+
+## Contribution
+
+Blank issues are disabled. Open an issue from one of the provided
+templates; usage questions belong in
+[Discussions](https://github.com/shikanime-labs/manifests/discussions).

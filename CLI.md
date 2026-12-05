@@ -12,6 +12,7 @@ argument. Both configure through env vars or flags.
 | `--flake` | Explicit flake URL such as `github:org/repo`; overrides the build-context path. Also via `FLAKE`. |
 | `--option key=value` | Extra `--option key value` forwarded to the underlying nix command; repeatable. For `accept-flake-config`, `pure-eval`, etc. |
 | `--platforms` | Comma-separated `os/arch` list such as `linux/amd64,linux/arm64`; overrides `PLATFORMS`. |
+| `--debug` | Enable debug logging; equivalent to `LOG_LEVEL=debug`. |
 
 ## Environment variables
 
@@ -22,6 +23,7 @@ argument. Both configure through env vars or flags.
 | `BUILD_CONTEXT` | Path to the flake; `skaffold build` reads it from here | — |
 | `PUSH_IMAGE` | `true\|false\|1\|yes\|on` — push after build | false |
 | `LOG_LEVEL` | `info\|debug\|warn\|error` | `info` |
+| `DEBUG` | `true` enables debug logging, same as `--debug` | false |
 | `FLAKE` | Explicit flake URL | — |
 
 ## Examples
