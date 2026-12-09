@@ -18,6 +18,10 @@ code-grounded description is the in-repo document:
   builds: probe the `{repo}/cache/{image-name}:{nix-store-hash}` tag with
   a registry `HEAD` (`CheckHead`), retag on hit, push and seed the cache
   tag on miss.
+- The stream wrapper's stdout pipe is closed before waiting on the child:
+  a wrapper still writing fails with EPIPE, and a kill timer after a
+  configurable grace (`WithExitGrace`) reaps it, so a first layer above
+  the 64 KiB pipe buffer no longer deadlocks the push (issue #155).
 - `PushManifest` then assembles the multi-arch OCI index from the pushed
   manifests.
 
